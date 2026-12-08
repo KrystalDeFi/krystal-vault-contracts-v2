@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
 
+# The job writes nothing with the workflow token: the documentation push below uses
+# CICD_BOT_TOKEN through the checkout, and setup-node only reads release metadata.
+permissions:
+  contents: read
+
 env:
   # osaka-only contracts: need --evm-version osaka (EIP-7702 + P256).
   OSAKA_CONTRACTS: "PrivateVaultAutomatorSmartWalletOwner|PrivateVaultAutomatorPasskeyOwner|PrivateVaultSmartWalletOwnerFork|PrivateVaultBizFork|PrivateVaultAutomator7702RawSig|PrivateVaultAutomator7702Integration"

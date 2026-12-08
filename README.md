@@ -14,6 +14,7 @@ Uniswap V3 Liquidity Pool types.
     - [Test](#test)
     - [Deploy](#deploy)
   - [Deployment](#deployment)
+  - [Workflow actions lockfile](#workflow-actions-lockfile)
   - [Contracts](#contracts)
   - [Events](#events)
   - [ConfigEncoderAndDecoder check](#configencoderanddecoder-check)
@@ -58,6 +59,13 @@ yarn deploy -c base -n mainnet
 The deployment scripts logic are located in the `scripts` directory. The main deployment logic script is
 `deployLogic.ts`. The main deployment script is `cmd.sh`. The deployment script uses the `hardhat` framework to deploy
 the contracts.
+
+## Workflow actions lockfile
+
+`.github/workflows/actions.lock` records the commit every action used by the workflows resolves to, and the runner
+refuses any other commit. After adding or changing a `uses:` line, regenerate it with `gh actions-lock`, a GitHub CLI
+extension (`gh extension install github/gh-actions-lock`), and commit the file with the workflow change. `gh
+actions-lock --relock` moves a locked branch or tag, such as `pi-reviewer-action@main`, to the commit it points to now.
 
 ## Contracts
 
