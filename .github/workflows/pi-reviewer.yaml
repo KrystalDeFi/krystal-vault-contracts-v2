@@ -5,6 +5,11 @@ on:
     branches: [main]
     types: [opened, synchronize, ready_for_review, reopened]
 
+# Both jobs review and reply through the GitHub App tokens minted below, never
+# through the workflow token, which only needs to read the repository.
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
